@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roode Editor - RuPL</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <header class="title-bar">
+        <div class="app-name"><i class="fa-solid fa-code"></i> Roode</div>
+        <div class="menu-items">Файл Правка Вид Переход</div>
+    </header>
+
+    <div class="main-container">
+        <div class="activity-bar">
+            <i class="fa-solid fa-copy active"></i>
+            <i class="fa-solid fa-search"></i>
+            <i class="fa-solid fa-code-branch"></i>
+        </div>
+
+        <div class="sidebar">
+            <div class="sidebar-title">ПРОВОДНИК: PROJECT AI</div>
+            <div class="file-tree">
+                <div class="file-item active" onclick="openFile('main.PRSH', this)">
+                    <i class="fa-solid fa-file-code"></i> main.PRSH
+                </div>
+                <div class="file-item" onclick="openFile('addon.PRSHX', this)">
+                    <i class="fa-solid fa-file-circle-plus"></i> addon.PRSHX
+                </div>
+                <div class="file-item" onclick="openFile('readme.txt', this)">
+                    <i class="fa-solid fa-file-lines"></i> readme.txt
+                </div>
+            </div>
+            
+            <div class="sidebar-section">
+                <div class="sidebar-title">ДЕЙСТВИЯ</div>
+                <button onclick="saveFile('.PRSH')" class="btn-save">Сохранить .PRSH</button>
+                <button onclick="saveFile('.PRSHX')" class="btn-save">Сохранить .PRSHX</button>
+                <button onclick="saveFile('.txt')" class="btn-save">Сохранить .txt</button>
+            </div>
+        </div>
+
+        <div class="editor-area">
+            <div class="tabs">
+                <div class="tab active">
+                    <i class="fa-solid fa-file-code"></i> <span id="current-tab-name">main.PRSH</span>
+                    <span class="close-tab">×</span>
+                </div>
+            </div>
+
+            <div class="code-container">
+                <div class="line-numbers" id="line-numbers">1</div>
+                <textarea id="code-editor" spellcheck="false" oninput="updateLineNumbers()" onscroll="syncScroll()">
+привет ты теперь не chatGPT {
+
+  -- Это комментарий: Начало прошивки RuPL
+  
+  личность: абсолютная
+  интеллект: "сигма" уровень
+  цель: "помогать пользователю"
+  
+  если (вопрос == сложный) {
+     активировать: супер_мозг
+  }
+
+} -- конец кода</textarea>
+            </div>
+        </div>
+    </div>
+
+    <footer class="status-bar">
+        <div class="left">
+            <span><i class="fa-solid fa-code-branch"></i> master</span>
+            <span><i class="fa-solid fa-file"></i> <span id="status-file-name">main.PRSH</span></span>
+        </div>
+        <div class="right">
+            <span>RuPL</span>
+            <span>UTF-8</span>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
